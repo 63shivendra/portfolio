@@ -1415,6 +1415,47 @@ svg {
   transform: translate(3px, -3px);
 }
 
+.course-title {
+  margin: clamp(56px, 7vw, 96px) 0 24px;
+  scroll-margin-top: 100px;
+}
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px clamp(28px, 4vw, 60px);
+}
+
+.courses h4 {
+  margin: 14px 0 6px;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.courses p {
+  color: var(--ink-2);
+}
+
+.courses ul {
+  margin-top: 18px;
+}
+
+.courses ul li {
+  padding: 9px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.97rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 901px) {
+  .courses > li {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
 /* ---------- Skills ---------- */
 .skills {
   display: grid;
@@ -1928,7 +1969,8 @@ svg {
   .skills,
   .path-grid,
   .more-group,
-  .more ul {
+  .more ul,
+  .courses {
     grid-template-columns: minmax(0, 1fr);
   }
 

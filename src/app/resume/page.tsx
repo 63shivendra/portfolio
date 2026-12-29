@@ -105,9 +105,9 @@ export default function ResumePage() {
             ))}
           </ul>
           <div className="row">
-            <h3>Power Programmer, Infosys</h3>
-            <span>2022 to 2024</span>
+            <h3>C-STAR lab, Centre for Security, Theory and Algorithmic Research</h3>
           </div>
+          <p className="org">IIIT Hyderabad</p>
         </section>
 
         <section>
@@ -117,6 +117,7 @@ export default function ResumePage() {
             <span>2024 to 2026</span>
           </div>
           <p className="org">International Institute of Information Technology (IIIT), Hyderabad. CGPA 7.45/10</p>
+          <p>Security courses: Principles of Information Security, System and Network Security, Information Security Audit and Assurance</p>
         </section>
 
         <section>

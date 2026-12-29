@@ -146,10 +146,53 @@ export const threats: Threat[] = [
   },
 ];
 
+/** Security courses at IIIT Hyderabad. Topics come from the course syllabi. */
+export const courses = [
+  {
+    icon: "cipher",
+    name: "Principles of Information Security",
+    what: "What makes a cipher secure, and how to prove it.",
+    topics: [
+      "Perfect secrecy and pseudorandomness",
+      "Security against chosen plaintexts and ciphertexts",
+      "Message authentication codes and hash functions",
+      "RSA, ElGamal and digital signatures",
+      "Zero-knowledge proofs and zk-SNARKs",
+      "Oblivious transfer and multiparty computation",
+    ],
+  },
+  {
+    icon: "network",
+    name: "System and Network Security",
+    what: "How real systems are attacked and defended. I was also a teaching assistant for this course.",
+    topics: [
+      "Kerberos and X.509 authentication",
+      "TLS, IPsec, PGP and S/MIME",
+      "Intrusion detection and prevention",
+      "Malware and countermeasures",
+      "Buffer overflow, heap overflow and format strings",
+      "Cross-site scripting, SQL injection and phishing",
+    ],
+  },
+  {
+    icon: "audit",
+    name: "Information Security Audit and Assurance",
+    what: "Newer ground: connected devices, blockchains, AI and quantum.",
+    topics: [
+      "Proxy, multi- and aggregate signatures",
+      "Key management and access control for IoT",
+      "Security in the Internet of Vehicles",
+      "Blockchain security and privacy",
+      "AI and ML security",
+      "Post-quantum protocols and quantum key distribution",
+    ],
+  },
+];
+
 export type SkillGroup = {
   id: string;
   label: string;
-  items: { name: string; icon?: string; proof?: [label: string, href: string][] }[];
+  items: { name: string; icon?: string; studied?: boolean; proof?: [label: string, href: string][] }[];
 };
 
 const P = {
@@ -174,6 +217,9 @@ const P = {
   points: ["3D point clouds", repo.pointcloud] as [string, string],
   washing: ["Washing machine simulation", repo.washing] as [string, string],
   reversal: ["Large file reversal", repo.reversal] as [string, string],
+  pois: ["Principles of Information Security", "#courses"] as [string, string],
+  sns: ["System and Network Security", "#courses"] as [string, string],
+  audit: ["Information Security Audit and Assurance", "#courses"] as [string, string],
 };
 
 /** Skills with no linked project come from the résumé and say so in the UI. */
@@ -202,6 +248,10 @@ export const skillGroups: SkillGroup[] = [
       { name: "Liveness checks", proof: [P.palm] },
       { name: "Template protection", proof: [P.palm] },
       { name: "Privacy-preserving AI", proof: [P.fed, P.npciDoc] },
+      { name: "Network security", studied: true, proof: [P.sns] },
+      { name: "Zero-knowledge proofs", studied: true, proof: [P.pois] },
+      { name: "Multiparty computation", studied: true, proof: [P.pois, P.audit] },
+      { name: "Post-quantum cryptography", studied: true, proof: [P.audit, P.sns] },
     ],
   },
   {
@@ -245,21 +295,20 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export const path = [
+export const path: { when?: string; what: string; where: string }[] = [
   {
     when: "July 2026 to now",
     what: "Research Consultant, AI/ML, Graph ML and Privacy-Preserving AI",
     where: "National Payments Corporation of India (NPCI), Hyderabad",
   },
   {
+    what: "C-STAR lab",
+    where: "Centre for Security, Theory and Algorithmic Research, IIIT Hyderabad",
+  },
+  {
     when: "2024 to 2026",
     what: "M.Tech, Computer Science and Information Security",
     where: "International Institute of Information Technology (IIIT), Hyderabad",
-  },
-  {
-    when: "2022 to 2024",
-    what: "Power Programmer",
-    where: "Infosys",
   },
 ];
 

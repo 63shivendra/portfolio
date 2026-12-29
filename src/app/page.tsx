@@ -22,6 +22,7 @@ import { PalmCheck } from "@/components/palm-check";
 import { Rosette } from "@/components/rosette";
 import { SkillSphere } from "@/components/skill-sphere";
 import {
+  courses,
   demo,
   docroiPaper,
   path,
@@ -337,6 +338,22 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+
+            <h3 className="course-title" id="courses">Security courses at IIIT Hyderabad</h3>
+            <ul className="courses">
+              {courses.map((c) => (
+                <li key={c.name}>
+                  <LineIcon name={c.icon} size={26} />
+                  <h4>{c.name}</h4>
+                  <p>{c.what}</p>
+                  <ul>
+                    {c.topics.map((topic) => (
+                      <li key={topic}>{topic}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -356,7 +373,7 @@ export default function Home() {
               <ol className="path">
                 {path.map((p) => (
                   <li key={p.what}>
-                    <span>{p.when}</span>
+                    {p.when && <span>{p.when}</span>}
                     <b>{p.what}</b>
                     <p>{p.where}</p>
                   </li>
