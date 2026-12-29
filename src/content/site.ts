@@ -53,6 +53,10 @@ export const repo = {
   vcs: `${gh}/Mini-Version-Control-System`,
   seam: `${gh}/Seam-Carving`,
   summarizer: `${gh}/TEXT_SUMMARIZER`,
+  cricket: `${gh}/-Predicting-Deceptive-Bowling-in-Cricket-`,
+  tweets: `${gh}/Tweets-Sentimental-Analysis`,
+  washing: `${gh}/-Multi-Threaded-Simulation-of-Washing-Machine-Usage-`,
+  reversal: `${gh}/Efficient-Large-File-Reversal-and-Validation-with-System-Calls`,
 } as const;
 
 export const demo = {
@@ -60,6 +64,7 @@ export const demo = {
   nmt: "https://63shivendra.github.io/Transformer-Based-Neural-Machine-Translation-Engine/",
   federated:
     "https://63shivendra.github.io/Privacy-preserving-federated-learning-for-hospitals/",
+  study: "https://63shivendra.github.io/CODINGCONTENT/",
 } as const;
 
 export const docroiPaper = `${repo.docroi}/blob/main/paper/DocROI-Former-QDCT_paper.pdf`;
@@ -166,6 +171,9 @@ const P = {
   vcs: ["Mini version control", repo.vcs] as [string, string],
   forecast: ["Demand forecasting", repo.forecast] as [string, string],
   causal: ["Causal policy analysis", repo.causal] as [string, string],
+  points: ["3D point clouds", repo.pointcloud] as [string, string],
+  washing: ["Washing machine simulation", repo.washing] as [string, string],
+  reversal: ["Large file reversal", repo.reversal] as [string, string],
 };
 
 /** Skills with no linked project come from the résumé and say so in the UI. */
@@ -174,13 +182,13 @@ export const skillGroups: SkillGroup[] = [
     id: "modelling",
     label: "Machine learning",
     items: [
-      { name: "PyTorch", icon: "pytorch", proof: [P.docroi, P.nmt, P.fed] },
+      { name: "PyTorch", icon: "pytorch", proof: [P.docroi, P.nmt, P.points] },
       { name: "Transformers", proof: [P.nmt, P.docroi] },
       { name: "Graph ML", proof: [P.npciAml] },
       { name: "Computer vision", proof: [P.docroi, P.palm, P.unet] },
       { name: "Federated learning", proof: [P.fed] },
       { name: "Scikit-learn", icon: "scikitlearn", proof: [P.fed, P.forecast] },
-      { name: "TensorFlow", icon: "tensorflow" },
+      { name: "TensorFlow", icon: "tensorflow", proof: [P.forecast] },
     ],
   },
   {
@@ -226,6 +234,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "Python", icon: "python", proof: [P.selfindex, P.docroi, P.palm] },
       { name: "C++", icon: "cplusplus", proof: [P.shell, P.vcs] },
+      { name: "Threads and system calls", proof: [P.shell, P.washing, P.reversal] },
       { name: "TypeScript", icon: "typescript", proof: [P.growth, P.jobs] },
       { name: "SQL", proof: [P.selfindex, P.palm] },
       { name: "PostgreSQL", icon: "postgresql", proof: [P.growth] },
@@ -262,13 +271,41 @@ export const recognition = [
   { icon: "rank", title: "All India Rank 151, PGEE", note: "IIIT Hyderabad entrance exam" },
 ];
 
-export const moreWork = [
-  { icon: "film", name: "Growth Engine", what: "Ad studio for small businesses: Hinglish copy, rendered video, leads and billing", tech: "Next.js, Prisma, ffmpeg", href: repo.growth },
-  { icon: "route", name: "NexusStitch", what: "Links cookies, devices, emails and phones into one customer timeline", tech: "FastAPI, union-find", href: repo.nexus },
-  { icon: "layers", name: "Multi-task U-Net", what: "Segmentation and depth from one encoder, 0.907 test mIoU", tech: "PyTorch", href: repo.unet },
-  { icon: "box", name: "3D point clouds", what: "Classification models for unordered 3D points", tech: "PyTorch", href: repo.pointcloud },
-  { icon: "chart", name: "Causal policy analysis", what: "Difference-in-differences on traffic rules and air pollution, with placebo tests", tech: "Statsmodels", href: repo.causal },
-  { icon: "terminal", name: "POSIX shell", what: "Working shell with history, background jobs and process info", tech: "C++", href: repo.shell },
-  { icon: "branch", name: "Mini version control", what: "Git’s object model rebuilt: blobs, trees and commits", tech: "C++", href: repo.vcs },
-  { icon: "scissors", name: "Seam carving", what: "Content-aware image resizing", tech: "C++", href: repo.seam },
+export type IndexGroup = {
+  title: string;
+  items: { icon: string; name: string; what: string; tech: string; href: string }[];
+};
+
+/** Projects that are not featured higher up the page. Empty and template repositories are left out. */
+export const projectIndex: IndexGroup[] = [
+  {
+    title: "Machine learning",
+    items: [
+      { icon: "box", name: "3D point clouds", what: "PointNet that names 3D objects with 90.4% test accuracy, in whatever order the points arrive", tech: "PyTorch", href: repo.pointcloud },
+      { icon: "layers", name: "Multi-task U-Net", what: "Segmentation and depth from one encoder, 0.907 test mIoU", tech: "PyTorch", href: repo.unet },
+      { icon: "wind", name: "Causal policy analysis", what: "Traffic rules and air pollution in 137 cities. The validity checks failed, so the report makes no causal claim", tech: "Statsmodels", href: repo.causal },
+      { icon: "chart", name: "Demand forecasting", what: "Sales dashboard that trains a small LSTM for each product category", tech: "TensorFlow, Streamlit", href: repo.forecast },
+      { icon: "target", name: "Deceptive bowling in cricket", what: "Three model types on a rare event. The best F1 was only 0.31. Team project", tech: "Scikit-learn, Keras", href: repo.cricket },
+      { icon: "smile", name: "Tweet sentiment", what: "Classifies a tweet as happy or sad. Team project", tech: "Scikit-learn, Flask", href: repo.tweets },
+      { icon: "text", name: "Text summariser", what: "Small app around a pretrained DistilBART model", tech: "Transformers, Gradio", href: repo.summarizer },
+    ],
+  },
+  {
+    title: "Products and tools",
+    items: [
+      { icon: "film", name: "Growth Engine", what: "Ad studio for small businesses: Hinglish copy, rendered video, leads and billing", tech: "Next.js, Prisma", href: repo.growth },
+      { icon: "route", name: "NexusStitch", what: "Links cookies, devices, emails and phones into one customer timeline", tech: "FastAPI", href: repo.nexus },
+      { icon: "book", name: "Interview study pages", what: "SQL challenges, a machine learning handbook and coding patterns, free to use", tech: "HTML", href: demo.study },
+    ],
+  },
+  {
+    title: "Systems in C++",
+    items: [
+      { icon: "terminal", name: "POSIX shell", what: "Working shell with history, background jobs and process info", tech: "C++", href: repo.shell },
+      { icon: "branch", name: "Mini version control", what: "Git’s object model rebuilt: blobs, trees and commits", tech: "C++", href: repo.vcs },
+      { icon: "threads", name: "Washing machine simulation", what: "Students share a few machines and leave when they run out of patience. Threads and a hand-written semaphore", tech: "C++", href: repo.washing },
+      { icon: "reverse", name: "Large file reversal", what: "Reverses a file through a buffer with system calls, then checks the result and its permissions", tech: "C++", href: repo.reversal },
+      { icon: "scissors", name: "Seam carving", what: "Content-aware image resizing", tech: "C++, OpenCV", href: repo.seam },
+    ],
+  },
 ];

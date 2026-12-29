@@ -1629,11 +1629,22 @@ svg {
   margin-top: clamp(56px, 7vw, 96px);
 }
 
+.more-group {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.24fr) 1fr;
+  gap: 0 clamp(24px, 4vw, 64px);
+  margin: 36px 0 44px;
+}
+
+.more-group h3 {
+  padding-top: 18px;
+  font-size: 1.15rem;
+}
+
 .more ul {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 clamp(40px, 7vw, 104px);
-  margin: 28px 0 32px;
+  gap: 0 clamp(32px, 4vw, 64px);
 }
 
 .more li a {
@@ -1916,8 +1927,13 @@ svg {
   .band-ink .project-lead,
   .skills,
   .path-grid,
+  .more-group,
   .more ul {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .more-group h3 {
+    padding: 0 0 14px;
   }
 
   .lab-stage {

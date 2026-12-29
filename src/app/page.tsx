@@ -24,8 +24,8 @@ import { SkillSphere } from "@/components/skill-sphere";
 import {
   demo,
   docroiPaper,
-  moreWork,
   path,
+  projectIndex,
   recognition,
   repo,
   site,
@@ -379,19 +379,24 @@ export default function Home() {
             </div>
           </div>
           <div className="wrap more">
-            <h2>Also built</h2>
-            <ul>
-              {moreWork.map((m) => (
-                <li key={m.name}>
-                  <a href={m.href}>
-                    <LineIcon name={m.icon} size={22} />
-                    <b>{m.name}</b>
-                    <span>{m.what}</span>
-                    <em>{m.tech}</em>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <h2>More projects</h2>
+            {projectIndex.map((group) => (
+              <section className="more-group" key={group.title}>
+                <h3>{group.title}</h3>
+                <ul>
+                  {group.items.map((m) => (
+                    <li key={m.name}>
+                      <a href={m.href}>
+                        <LineIcon name={m.icon} size={22} />
+                        <b>{m.name}</b>
+                        <span>{m.what}</span>
+                        <em>{m.tech}</em>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
             <a className="btn" href={`${site.github}?tab=repositories`}>
               <GithubIcon width={16} height={16} />
               All repositories

@@ -1,6 +1,8 @@
 import type { SVGProps } from "react";
 import {
+  ArrowLeftRight,
   Blocks,
+  BookOpen,
   Box,
   BriefcaseBusiness,
   ChartLine,
@@ -13,10 +15,15 @@ import {
   MessageSquareLock,
   Route,
   Scissors,
+  Smile,
+  Target,
   Terminal,
+  TextQuote,
   TrendingUp,
   Trophy,
   UserRoundX,
+  WashingMachine,
+  Wind,
   type LucideIcon,
 } from "lucide-react";
 import { techIcons } from "@/content/tech-icons";
@@ -39,6 +46,13 @@ const map: Record<string, LucideIcon> = {
   teach: GraduationCap,
   trophy: Trophy,
   rank: TrendingUp,
+  wind: Wind,
+  target: Target,
+  smile: Smile,
+  text: TextQuote,
+  book: BookOpen,
+  threads: WashingMachine,
+  reverse: ArrowLeftRight,
 };
 
 /** Line icon whose strokes redraw when its row is hovered or focused. */
