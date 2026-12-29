@@ -11,24 +11,14 @@ function normalizeBasePath(value: string | undefined) {
   return withLeadingSlash.replace(/\/+$/, "");
 }
 
-const basePath = normalizeBasePath(
-  process.env.NEXT_PUBLIC_BASE_PATH ?? process.env.PAGES_BASE_PATH,
-);
-
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath,
+  basePath: normalizeBasePath(
+    process.env.NEXT_PUBLIC_BASE_PATH ?? process.env.PAGES_BASE_PATH,
+  ),
   images: { unoptimized: true },
   devIndicators: false,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
