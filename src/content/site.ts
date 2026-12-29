@@ -283,15 +283,16 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export const path: { when?: string; what: string; where: string }[] = [
+export const path: { when?: string; what: string; where: string; topics?: string }[] = [
   {
     when: "July 2026 to now",
     what: "Research Consultant, AI/ML, Graph ML and Privacy-Preserving AI",
     where: "National Payments Corporation of India (NPCI), Hyderabad",
   },
   {
-    what: "C-STAR lab",
-    where: "Centre for Security, Theory and Algorithmic Research, IIIT Hyderabad",
+    what: "Cybersecurity Researcher",
+    where: "C-STAR, Centre for Security, Theory and Algorithmic Research, IIIT Hyderabad",
+    topics: "Topics: digital signatures, key management and access control for IoT, intrusion detection, blockchain and AI security, multiparty computation and post-quantum protocols.",
   },
   {
     when: "2024 to 2026",

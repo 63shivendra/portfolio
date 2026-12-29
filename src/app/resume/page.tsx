@@ -113,9 +113,12 @@ export default function ResumePage() {
             ))}
           </ul>
           <div className="row">
-            <h3>C-STAR lab, Centre for Security, Theory and Algorithmic Research</h3>
+            <h3>Cybersecurity Researcher</h3>
           </div>
-          <p className="org">IIIT Hyderabad</p>
+          <p className="org">C-STAR, Centre for Security, Theory and Algorithmic Research, IIIT Hyderabad</p>
+          <ul>
+            <li>Topics: digital signatures, key management and access control for IoT, intrusion detection, blockchain and AI security, multiparty computation and post-quantum protocols.</li>
+          </ul>
         </section>
 
         <section>

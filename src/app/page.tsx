@@ -384,6 +384,7 @@ export default function Home() {
                     {p.when && <span>{p.when}</span>}
                     <b>{p.what}</b>
                     <p>{p.where}</p>
+                    {p.topics && <p>{p.topics}</p>}
                   </li>
                 ))}
               </ol>
