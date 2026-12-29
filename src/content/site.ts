@@ -56,6 +56,7 @@ export const repo = {
   cricket: `${gh}/-Predicting-Deceptive-Bowling-in-Cricket-`,
   tweets: `${gh}/Tweets-Sentimental-Analysis`,
   washing: `${gh}/-Multi-Threaded-Simulation-of-Washing-Machine-Usage-`,
+  sealed: `${gh}/portfolio/tree/main/src/sealed`,
   reversal: `${gh}/Efficient-Large-File-Reversal-and-Validation-with-System-Calls`,
 } as const;
 
@@ -146,53 +147,42 @@ export const threats: Threat[] = [
   },
 ];
 
-/** Security courses at IIIT Hyderabad. Topics come from the course syllabi. */
-export const courses = [
+/** SealedCheck, explained part by part. The code is in src/sealed. */
+export const sealedParts = [
   {
-    icon: "cipher",
-    name: "Principles of Information Security",
-    what: "What makes a cipher secure, and how to prove it.",
-    topics: [
-      "Perfect secrecy and pseudorandomness",
-      "Security against chosen plaintexts and ciphertexts",
-      "Message authentication codes and hash functions",
-      "RSA, ElGamal and digital signatures",
-      "Zero-knowledge proofs and zk-SNARKs",
-      "Oblivious transfer and multiparty computation",
-    ],
+    name: "Secret sharing",
+    why: "Each bit of an amount becomes three points on a random line, one per bank. One point says nothing. The banks can still add and multiply what they hold.",
+    with: "Shamir sharing and BGW multiplication, written from scratch",
   },
   {
-    icon: "network",
-    name: "System and Network Security",
-    what: "How real systems are attacked and defended. I was also a teaching assistant for this course.",
-    topics: [
-      "Kerberos and X.509 authentication",
-      "TLS, IPsec, PGP and S/MIME",
-      "Intrusion detection and prevention",
-      "Malware and countermeasures",
-      "Buffer overflow, heap overflow and format strings",
-      "Cross-site scripting, SQL injection and phishing",
-    ],
+    name: "Zero-knowledge proofs",
+    why: "Each bank proves its hidden amount is a real number in range, without showing it. A negative amount cannot sneak in.",
+    with: "Pedersen commitments and Schnorr OR-proofs on ristretto255, written from scratch",
   },
   {
-    icon: "audit",
-    name: "Information Security Audit and Assurance",
-    what: "Newer ground: connected devices, blockchains, AI and quantum.",
-    topics: [
-      "Proxy, multi- and aggregate signatures",
-      "Key management and access control for IoT",
-      "Security in the Internet of Vehicles",
-      "Blockchain security and privacy",
-      "AI and ML security",
-      "Post-quantum protocols and quantum key distribution",
-    ],
+    name: "Post-quantum links",
+    why: "Someone who records the traffic today should not be able to read it with a quantum computer later.",
+    with: "ML-KEM-768 with X25519, ML-DSA-65 signatures and ChaCha20-Poly1305, from the noble libraries",
   },
+  {
+    name: "Tests that attack it",
+    why: "The shared calculation is compared with ordinary arithmetic in over 300 cases. Other tests forge proofs, replay messages and swap identities. They run before every release of this site.",
+    with: "Node test runner",
+  },
+];
+
+export const sealedLimits = [
+  "All three banks run inside your browser tab here. In real use, each would run on its own servers.",
+  "It protects against one curious bank. If two banks work together, they can work out the third one’s amount.",
+  "Amounts, messages and the final answer are checked. The calculation in the middle still assumes each bank follows the rules, so a bank that cheats there could spoil the answer.",
+  "A quantum computer should not be able to uncover the amounts, but it could forge the zero-knowledge proofs.",
+  "Nobody has audited this code. It is a working study, not a product.",
 ];
 
 export type SkillGroup = {
   id: string;
   label: string;
-  items: { name: string; icon?: string; studied?: boolean; proof?: [label: string, href: string][] }[];
+  items: { name: string; icon?: string; proof?: [label: string, href: string][] }[];
 };
 
 const P = {
@@ -217,9 +207,7 @@ const P = {
   points: ["3D point clouds", repo.pointcloud] as [string, string],
   washing: ["Washing machine simulation", repo.washing] as [string, string],
   reversal: ["Large file reversal", repo.reversal] as [string, string],
-  pois: ["Principles of Information Security", "#courses"] as [string, string],
-  sns: ["System and Network Security", "#courses"] as [string, string],
-  audit: ["Information Security Audit and Assurance", "#courses"] as [string, string],
+  sealed: ["SealedCheck", repo.sealed] as [string, string],
 };
 
 /** Skills with no linked project come from the résumé and say so in the UI. */
@@ -243,15 +231,15 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "Document forensics", proof: [P.npciDoc, P.docroi] },
       { name: "AML and anomaly detection", proof: [P.npciAml] },
-      { name: "Applied cryptography", proof: [P.telemed, P.ddes] },
-      { name: "Digital signatures", proof: [P.telemed] },
+      { name: "Applied cryptography", proof: [P.sealed, P.telemed, P.ddes] },
+      { name: "Digital signatures", proof: [P.sealed, P.telemed] },
       { name: "Liveness checks", proof: [P.palm] },
       { name: "Template protection", proof: [P.palm] },
       { name: "Privacy-preserving AI", proof: [P.fed, P.npciDoc] },
-      { name: "Network security", studied: true, proof: [P.sns] },
-      { name: "Zero-knowledge proofs", studied: true, proof: [P.pois] },
-      { name: "Multiparty computation", studied: true, proof: [P.pois, P.audit] },
-      { name: "Post-quantum cryptography", studied: true, proof: [P.audit, P.sns] },
+      { name: "Network security", proof: [P.ddes, P.sealed] },
+      { name: "Zero-knowledge proofs", proof: [P.sealed] },
+      { name: "Multiparty computation", proof: [P.sealed] },
+      { name: "Post-quantum cryptography", proof: [P.sealed] },
     ],
   },
   {
@@ -285,7 +273,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Python", icon: "python", proof: [P.selfindex, P.docroi, P.palm] },
       { name: "C++", icon: "cplusplus", proof: [P.shell, P.vcs] },
       { name: "Threads and system calls", proof: [P.shell, P.washing, P.reversal] },
-      { name: "TypeScript", icon: "typescript", proof: [P.growth, P.jobs] },
+      { name: "TypeScript", icon: "typescript", proof: [P.sealed, P.growth, P.jobs] },
       { name: "SQL", proof: [P.selfindex, P.palm] },
       { name: "PostgreSQL", icon: "postgresql", proof: [P.growth] },
       { name: "SQLite", icon: "sqlite", proof: [P.selfindex, P.palm] },

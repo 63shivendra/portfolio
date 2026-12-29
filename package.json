@@ -8,9 +8,14 @@
     "postbuild": "node scripts/fix-export.mjs",
     "start": "node scripts/serve-out.mjs",
     "preview": "node scripts/serve-out.mjs",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test \"src/sealed/*.test.ts\""
   },
   "dependencies": {
+    "@noble/ciphers": "2.5.0",
+    "@noble/curves": "2.5.2",
+    "@noble/hashes": "2.5.1",
+    "@noble/post-quantum": "0.8.1",
     "lucide-react": "^1.61.0",
     "next": "16.5.3",
     "react": "19.3.0",

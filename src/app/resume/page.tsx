@@ -21,6 +21,14 @@ const npci = [
 
 const projects = [
   {
+    name: "SealedCheck: private checks across banks",
+    links: [["Demo", `${site.url}/sealed/`], ["Code", repo.sealed]],
+    points: [
+      "Three banks learn whether one customer’s deposits reach a limit together, and nothing else, using secret sharing and multiparty computation (TypeScript).",
+      "Zero-knowledge proofs reject invalid amounts; links use ML-KEM-768 with X25519 and ML-DSA-65 signatures.",
+    ],
+  },
+  {
     name: "DocROI-Former-QDCT: tampered text localisation",
     links: [["Code", repo.docroi]],
     points: [
@@ -66,7 +74,7 @@ const skills = [
   ["Programming", "Python, C++, SQL, TypeScript"],
   ["ML and AI", "Deep learning, Transformers, graph ML, computer vision, federated learning, inference optimisation"],
   ["LLM and retrieval", "RAG, embeddings, vector databases, semantic search, TF-IDF, LLM agents"],
-  ["Security", "Applied cryptography, digital signatures, liveness checks, template protection, document forensics"],
+  ["Security", "Applied cryptography, zero-knowledge proofs, multiparty computation, post-quantum cryptography, liveness checks, template protection, document forensics"],
   ["ML systems", "PyTorch, TensorFlow, Scikit-learn, MLflow, Docker, FastAPI, ETL pipelines"],
   ["Data", "Pandas, NumPy, PostgreSQL, SQLite"],
 ];
@@ -117,7 +125,6 @@ export default function ResumePage() {
             <span>2024 to 2026</span>
           </div>
           <p className="org">International Institute of Information Technology (IIIT), Hyderabad. CGPA 7.45/10</p>
-          <p>Security courses: Principles of Information Security, System and Network Security, Information Security Audit and Assurance</p>
         </section>
 
         <section>

@@ -21,8 +21,8 @@ import { Nav } from "@/components/nav";
 import { PalmCheck } from "@/components/palm-check";
 import { Rosette } from "@/components/rosette";
 import { SkillSphere } from "@/components/skill-sphere";
+import { SplitDeposits } from "@/components/split-deposits";
 import {
-  courses,
   demo,
   docroiPaper,
   path,
@@ -59,7 +59,7 @@ const personSchema = {
 const jumps = [
   { href: "#npci", icon: Landmark, label: "NPCI research", note: "Money-laundering graphs and forged documents" },
   { href: "#ml", icon: BrainCircuit, label: "Machine learning", note: "Four projects, three with live demos" },
-  { href: "#security", icon: ShieldCheck, label: "Security", note: "Palm payments, encryption, fake profiles" },
+  { href: "#security", icon: ShieldCheck, label: "Security", note: "Private bank checks, palm payments, encryption" },
   { href: "#skills", icon: Orbit, label: "Skills in 360°", note: "Turn the sphere, see the proof" },
 ];
 
@@ -289,6 +289,30 @@ export default function Home() {
 
             <article className="project project-lead">
               <div className="project-copy">
+                <p className="new-tag">New, December 2026</p>
+                <h3>Three banks check one customer without sharing data</h3>
+                <p>
+                  Someone can deposit just under the limit at three banks, and no single bank sees a problem. SealedCheck lets
+                  the banks find out whether the total reaches the limit. They learn that one answer, not the total and not
+                  each other’s amounts.
+                </p>
+                <p>
+                  It runs real cryptography in your browser: multiparty computation, zero-knowledge proofs and the post-quantum
+                  standards ML-KEM and ML-DSA. You can try to cheat it, too.
+                </p>
+                <div className="links">
+                  <Link className="btn btn-small btn-solid" href="/sealed/">
+                    <Play size={14} />
+                    Try it live
+                  </Link>
+                  <CodeLink href={repo.sealed} />
+                </div>
+              </div>
+              <SplitDeposits />
+            </article>
+
+            <article className="project project-lead">
+              <div className="project-copy">
                 <h3>Paying with your palm</h3>
                 <p>
                   IndiPalm verifies a person from an ordinary phone or webcam photo of their hand, built towards UPI-style
@@ -335,22 +359,6 @@ export default function Home() {
                       <ArrowUpRight size={15} aria-hidden />
                     </em>
                   </a>
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="course-title" id="courses">Security courses at IIIT Hyderabad</h3>
-            <ul className="courses">
-              {courses.map((c) => (
-                <li key={c.name}>
-                  <LineIcon name={c.icon} size={26} />
-                  <h4>{c.name}</h4>
-                  <p>{c.what}</p>
-                  <ul>
-                    {c.topics.map((topic) => (
-                      <li key={topic}>{topic}</li>
-                    ))}
-                  </ul>
                 </li>
               ))}
             </ul>

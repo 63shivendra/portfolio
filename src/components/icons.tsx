@@ -6,16 +6,13 @@ import {
   Box,
   BriefcaseBusiness,
   ChartLine,
-  ClipboardCheck,
   Film,
   Flag,
   GitBranch,
   GraduationCap,
   KeyRound,
   Layers,
-  LockKeyhole,
   MessageSquareLock,
-  Network,
   Route,
   Scissors,
   Smile,
@@ -56,9 +53,6 @@ const map: Record<string, LucideIcon> = {
   book: BookOpen,
   threads: WashingMachine,
   reverse: ArrowLeftRight,
-  cipher: LockKeyhole,
-  network: Network,
-  audit: ClipboardCheck,
 };
 
 /** Line icon whose strokes redraw when its row is hovered or focused. */

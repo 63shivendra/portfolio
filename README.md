@@ -4,7 +4,7 @@ Live at **https://63shivendra.github.io/portfolio/**
 
 A static site about AI for fraud, documents and security. The look comes from security printing: a guilloché rosette in 3D, microprint rules, and a UV lamp in place of a dark mode.
 
-Built with Next.js 16 (static export), React 19, Three.js and plain CSS. No server, no tracking, no API calls.
+Built with Next.js 16 (static export), React 19, Three.js, the noble cryptography libraries and plain CSS. No server, no tracking, no API calls.
 
 ## Run it
 
@@ -12,6 +12,7 @@ Built with Next.js 16 (static export), React 19, Three.js and plain CSS. No serv
 npm install
 npm run dev       # http://localhost:3000
 npm run lint
+npm test          # SealedCheck protocol tests
 npm run build     # static site in out/
 npm run preview   # serves out/ at http://localhost:3008
 ```
@@ -28,6 +29,8 @@ npm run preview   # serves out/ at http://localhost:3008
 | Money-laundering graph | `src/components/aml-graph.tsx` |
 | Document verification demo | `src/components/doc-lab.tsx` |
 | Palm liveness demo | `src/components/palm-check.tsx` |
+| SealedCheck protocol ([details](src/sealed/README.md)) | `src/sealed/` |
+| SealedCheck page | `src/app/sealed/page.tsx`, `src/components/sealed-check.tsx` |
 | 360° skill sphere | `src/components/skill-sphere.tsx` |
 
 Every metric on the site comes from the README or reports of the linked repository. When a repository corrects a number, correct it here too.

@@ -265,7 +265,7 @@ export function SkillSphere() {
         <div className="proof" aria-live="polite">
           <p>
             <b>{skill.name}</b>
-            {skill.studied ? " studied in" : skill.proof ? " used in" : " is on my résumé. Ask me where I have used it."}
+            {skill.proof ? " used in" : " is on my résumé. Ask me where I have used it."}
           </p>
           {skill.proof && (
             <ul>
