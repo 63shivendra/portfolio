@@ -19,14 +19,16 @@ import { DocLab } from "@/components/doc-lab";
 import { GithubIcon, LineIcon, LinkedinIcon } from "@/components/icons";
 import { Nav } from "@/components/nav";
 import { PalmCheck } from "@/components/palm-check";
+import { ProjectList } from "@/components/project-list";
 import { Rosette } from "@/components/rosette";
+import { SensorWatch } from "@/components/sensor-watch";
 import { SkillSphere } from "@/components/skill-sphere";
 import { SplitDeposits } from "@/components/split-deposits";
 import {
   demo,
   docroiPaper,
   path,
-  projectIndex,
+  projects,
   recognition,
   repo,
   site,
@@ -56,10 +58,12 @@ const personSchema = {
   ],
 };
 
+const securityCount = projects.filter((p) => p.areas.includes("security")).length;
+
 const jumps = [
   { href: "#npci", icon: Landmark, label: "NPCI research", note: "Money-laundering graphs and forged documents" },
-  { href: "#ml", icon: BrainCircuit, label: "Machine learning", note: "Four projects, three with live demos" },
-  { href: "#security", icon: ShieldCheck, label: "Security", note: "Private bank checks, palm payments, encryption" },
+  { href: "#ml", icon: BrainCircuit, label: "Machine learning", note: "Forged documents, search, translation, hospitals" },
+  { href: "#security", icon: ShieldCheck, label: "Security", note: `${securityCount} projects, from private bank checks to attack detection` },
   { href: "#skills", icon: Orbit, label: "Skills in 360°", note: "Turn the sphere, see the proof" },
 ];
 
@@ -113,8 +117,8 @@ export default function Home() {
                 IIIT Hyderabad.
               </p>
               <div className="links">
-                <a className="btn btn-solid" href="#npci">
-                  See the work
+                <a className="btn btn-solid" href="#projects">
+                  See all {projects.length} projects
                   <ArrowDown size={16} />
                 </a>
                 <Link className="btn" href="/resume/">
@@ -188,11 +192,21 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="band band-tint" id="ml">
+        <section className="band band-tint" id="projects">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>All {projects.length} projects</h2>
+              <p>{securityCount} are about security and privacy. Five have a live demo you can try now.</p>
+            </div>
+            <ProjectList />
+          </div>
+        </section>
+
+        <section className="band" id="ml">
           <div className="wrap">
             <div className="section-head">
               <h2>Machine learning, measured honestly</h2>
-              <p>Four projects with public code. Three have a live demo you can try now.</p>
+              <p>Four of these projects in depth. Three have a live demo you can try now.</p>
             </div>
 
             <article className="project project-lead">
@@ -311,6 +325,34 @@ export default function Home() {
               <SplitDeposits />
             </article>
 
+            <article className="project project-lead" id="ics">
+              <div className="project-copy">
+                <p className="new-tag">In progress since December 2026</p>
+                <h3>Spotting attacks on industrial sensors</h3>
+                <p>
+                  An attacker inside a plant can keep every reading in its normal range and still break how the readings fit
+                  together. Can a detector that checks each sensor separately catch that?
+                </p>
+                <p>
+                  I am testing it on the public HAI data, recorded on an industrial control testbed. Two kinds of GRU
+                  autoencoder learn normal operation from 68 sensors: one sees each sensor alone, the other sees them all
+                  together.
+                </p>
+                <dl className="facts">
+                  <div>
+                    <dt>Done so far</dt>
+                    <dd>Data study, leak-free splits and training on about 900,000 seconds without attacks.</dd>
+                  </div>
+                  <div>
+                    <dt>Still open</dt>
+                    <dd>No detection score yet. I fixed the rules before the first run, and only the final models get scored on the attacks.</dd>
+                  </div>
+                </dl>
+                <p>This is C-STAR work that I am redoing with a new pipeline. The code is private for now.</p>
+              </div>
+              <SensorWatch />
+            </article>
+
             <article className="project project-lead">
               <div className="project-copy">
                 <h3>Paying with your palm</h3>
@@ -346,16 +388,19 @@ export default function Home() {
               <PalmCheck />
             </article>
 
-            <h3 className="threat-title">Threats I have built against</h3>
+            <h3 className="threat-title">More security projects</h3>
             <ul className="threats">
               {threats.map((t) => (
                 <li key={t.project}>
                   <a href={t.href}>
                     <LineIcon name={t.icon} size={26} />
-                    <b>{t.threat}</b>
-                    <span>{t.answer}</span>
+                    <div>
+                      <b>{t.project}</b>
+                      <span>{t.threat}</span>
+                    </div>
+                    <p>{t.answer}</p>
                     <em>
-                      {t.project}
+                      Code
                       <ArrowUpRight size={15} aria-hidden />
                     </em>
                   </a>
@@ -385,6 +430,11 @@ export default function Home() {
                     <b>{p.what}</b>
                     <p>{p.where}</p>
                     {p.topics && <p>{p.topics}</p>}
+                    {p.project && (
+                      <p>
+                        Project: <a href="#ics">{p.project}</a>
+                      </p>
+                    )}
                   </li>
                 ))}
               </ol>
@@ -403,30 +453,6 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-          </div>
-          <div className="wrap more">
-            <h2>More projects</h2>
-            {projectIndex.map((group) => (
-              <section className="more-group" key={group.title}>
-                <h3>{group.title}</h3>
-                <ul>
-                  {group.items.map((m) => (
-                    <li key={m.name}>
-                      <a href={m.href}>
-                        <LineIcon name={m.icon} size={22} />
-                        <b>{m.name}</b>
-                        <span>{m.what}</span>
-                        <em>{m.tech}</em>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-            <a className="btn" href={`${site.github}?tab=repositories`}>
-              <GithubIcon width={16} height={16} />
-              All repositories
-            </a>
           </div>
         </section>
 

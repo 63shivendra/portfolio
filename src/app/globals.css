@@ -1370,7 +1370,7 @@ svg {
 
 .threats a {
   display: grid;
-  grid-template-columns: 34px 4fr 6fr 15em;
+  grid-template-columns: 34px 4fr 6fr auto;
   gap: 8px 28px;
   padding: 22px 0;
   border-top: 1px solid var(--rule);
@@ -1387,12 +1387,13 @@ svg {
 }
 
 .threats b {
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  text-wrap: balance;
+  display: block;
+  font-size: 1.12rem;
+  line-height: 1.45;
 }
 
-.threats a > span:not(.line-icon) {
+.threats div span,
+.threats p {
   color: var(--ink-2);
 }
 
@@ -1457,6 +1458,76 @@ svg {
   color: var(--ink);
   font-size: 1.35rem;
   font-weight: 740;
+}
+
+/* ---------- Sensor watch ---------- */
+.sensors {
+  display: grid;
+  gap: 20px;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--sheet);
+}
+
+.trace + .trace {
+  margin-top: 14px;
+}
+
+.trace span {
+  font-weight: 560;
+}
+
+.trace svg {
+  display: block;
+  width: 100%;
+}
+
+.trace rect {
+  fill: var(--mark);
+}
+
+.trace path {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.trace [data-attack] {
+  stroke: var(--rose);
+}
+
+.sensors .filters button {
+  padding: 0 12px;
+}
+
+.sensors p {
+  min-height: 4.5em;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.sensors dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.sensors dd {
+  color: var(--ink-2);
+  font-weight: 640;
+}
+
+.sensors [data-alarm="true"] dd {
+  color: var(--rose);
+}
+
+.sensors figcaption {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .split {
@@ -2046,54 +2117,112 @@ svg {
   line-height: 1.4;
 }
 
-.more {
-  margin-top: clamp(56px, 7vw, 96px);
+/* ---------- All projects ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.more-group {
+.filters button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ink-3);
+  border-radius: 3px;
+  background: none;
+  font-weight: 560;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.filters button:hover {
+  border-color: var(--ink);
+}
+
+.filters button span {
+  margin-left: 4px;
+  color: var(--ink-2);
+  font-weight: 440;
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.filters button[aria-pressed="true"] span {
+  color: inherit;
+}
+
+.all-projects {
   display: grid;
-  grid-template-columns: minmax(150px, 0.24fr) 1fr;
-  gap: 0 clamp(24px, 4vw, 64px);
-  margin: 36px 0 44px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(28px, 3.4vw, 52px);
+  margin-top: 32px;
 }
 
-.more-group h3 {
-  padding-top: 18px;
-  font-size: 1.15rem;
-}
-
-.more ul {
+.all-projects li {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 clamp(32px, 4vw, 64px);
-}
-
-.more li a {
-  display: grid;
-  grid-template-columns: 22px 1fr auto;
-  gap: 2px 16px;
-  height: 100%;
+  grid-template-columns: 24px 1fr;
+  gap: 4px 16px;
   align-content: start;
-  padding: 18px 0;
+  padding: 20px 0 22px;
   border-top: 1px solid var(--rule);
+}
+
+.all-projects h3 {
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.all-projects h3 a {
   text-decoration: none;
 }
 
-.more li a:hover b {
+.all-projects h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.all-projects li:hover h3 a {
   color: var(--teal);
 }
 
-.more a > span:not(.line-icon) {
-  grid-column: 2 / -1;
-  grid-row: 2;
+.all-projects li > :is(p, div) {
+  grid-column: 2;
   color: var(--ink-2);
   line-height: 1.45;
 }
 
-.more em {
-  color: var(--ink-2);
+.all-projects li > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 4px;
   font-size: 0.92rem;
-  font-style: normal;
+}
+
+.all-projects div b {
+  color: var(--rose);
+  font-weight: 620;
+}
+
+.all-projects div a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--teal);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* Phones show the security projects first, with the rest one tap away. */
+.show-all {
+  display: none;
 }
 
 /* ---------- Contact and footer ---------- */
@@ -2274,9 +2403,13 @@ svg {
     grid-template-columns: 34px 1fr auto;
   }
 
-  .threats a > span:not(.line-icon) {
+  .threats p {
     grid-column: 2 / -1;
     grid-row: 2;
+  }
+
+  .all-projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2348,8 +2481,6 @@ svg {
   .band-ink .project-lead,
   .skills,
   .path-grid,
-  .more-group,
-  .more ul,
   .sealed-page > header,
   .sealed-top,
   .sealed-views ul,
@@ -2360,10 +2491,6 @@ svg {
   .sealed-inputs {
     border-right: 0;
     border-bottom: 1px solid var(--rule);
-  }
-
-  .more-group h3 {
-    padding: 0 0 14px;
   }
 
   .lab-stage {
@@ -2493,13 +2620,29 @@ svg {
     font-size: 0.86rem;
   }
 
-  .more li a {
-    grid-template-columns: 22px 1fr;
+  .all-projects {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
   }
 
-  .more em {
-    grid-column: 2;
-    grid-row: 3;
+  .all-projects li {
+    padding: 14px 0 15px;
+  }
+
+  .all-projects[data-short="true"] li:nth-child(n + 11) {
+    display: none;
+  }
+
+  .show-all {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .filters button {
+    padding: 0 12px;
+    font-size: 0.97rem;
   }
 
   .sheet .row {
@@ -2536,6 +2679,19 @@ svg {
     animation: engrave 1.4s 0.7s var(--ease) backwards;
   }
 
+  .trace path {
+    stroke-dasharray: 1;
+    animation: trace 0.7s linear backwards;
+  }
+
+  .trace [data-attack] {
+    animation-delay: 0.7s;
+  }
+
+  .all-projects li {
+    animation: rise 0.45s var(--ease) backwards;
+  }
+
   .mask-row {
     opacity: 0.12;
   }
@@ -2549,6 +2705,12 @@ svg {
   from {
     opacity: 0;
     transform: translateY(18px);
+  }
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 

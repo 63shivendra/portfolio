@@ -118,6 +118,7 @@ export default function ResumePage() {
           <p className="org">C-STAR, Centre for Security, Theory and Algorithmic Research, IIIT Hyderabad</p>
           <ul>
             <li>Topics: digital signatures, key management and access control for IoT, intrusion detection, blockchain and AI security, multiparty computation and post-quantum protocols.</li>
+            <li>Project in progress: attack detection for industrial control systems, GRU autoencoders on 68 sensors (public HAI data).</li>
           </ul>
         </section>
 

@@ -26,6 +26,7 @@ export const site = {
 
 export const navItems = [
   { label: "NPCI", href: "#npci" },
+  { label: "Projects", href: "#projects" },
   { label: "Machine learning", href: "#ml" },
   { label: "Security", href: "#security" },
   { label: "Skills", href: "#skills" },
@@ -58,6 +59,7 @@ export const repo = {
   washing: `${gh}/-Multi-Threaded-Simulation-of-Washing-Machine-Usage-`,
   sealed: `${gh}/portfolio/tree/main/src/sealed`,
   reversal: `${gh}/Efficient-Large-File-Reversal-and-Validation-with-System-Calls`,
+  study: `${gh}/CODINGCONTENT`,
 } as const;
 
 export const demo = {
@@ -208,6 +210,7 @@ const P = {
   washing: ["Washing machine simulation", repo.washing] as [string, string],
   reversal: ["Large file reversal", repo.reversal] as [string, string],
   sealed: ["SealedCheck", repo.sealed] as [string, string],
+  ics: ["Industrial attack detection", "#ics"] as [string, string],
 };
 
 /** Skills with no linked project come from the résumé and say so in the UI. */
@@ -221,6 +224,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Graph ML", proof: [P.npciAml] },
       { name: "Computer vision", proof: [P.docroi, P.palm, P.unet] },
       { name: "Federated learning", proof: [P.fed] },
+      { name: "Time-series models", proof: [P.ics, P.forecast] },
       { name: "Scikit-learn", icon: "scikitlearn", proof: [P.fed, P.forecast] },
       { name: "TensorFlow", icon: "tensorflow", proof: [P.forecast] },
     ],
@@ -230,7 +234,7 @@ export const skillGroups: SkillGroup[] = [
     label: "Security and trust",
     items: [
       { name: "Document forensics", proof: [P.npciDoc, P.docroi] },
-      { name: "AML and anomaly detection", proof: [P.npciAml] },
+      { name: "AML and anomaly detection", proof: [P.npciAml, P.ics] },
       { name: "Applied cryptography", proof: [P.sealed, P.telemed, P.ddes] },
       { name: "Digital signatures", proof: [P.sealed, P.telemed] },
       { name: "Liveness checks", proof: [P.palm] },
@@ -261,7 +265,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "FastAPI", icon: "fastapi", proof: [P.selfindex, P.nmt, P.jobs] },
       { name: "Docker", icon: "docker", proof: [P.selfindex, P.nmt] },
       { name: "ONNX Runtime", icon: "onnx", proof: [P.nmt] },
-      { name: "MLflow", icon: "mlflow" },
+      { name: "MLflow", icon: "mlflow", proof: [P.ics] },
       { name: "Inference optimisation", proof: [P.nmt] },
       { name: "ETL pipelines", proof: [P.fed, P.causal] },
     ],
@@ -283,7 +287,7 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export const path: { when?: string; what: string; where: string; topics?: string }[] = [
+export const path: { when?: string; what: string; where: string; topics?: string; project?: string }[] = [
   {
     when: "July 2026 to now",
     what: "Research Consultant, AI/ML, Graph ML and Privacy-Preserving AI",
@@ -293,6 +297,7 @@ export const path: { when?: string; what: string; where: string; topics?: string
     what: "Cybersecurity Researcher",
     where: "C-STAR, Centre for Security, Theory and Algorithmic Research, IIIT Hyderabad",
     topics: "Topics: digital signatures, key management and access control for IoT, intrusion detection, blockchain and AI security, multiparty computation and post-quantum protocols.",
+    project: "Detecting attacks on industrial control systems",
   },
   {
     when: "2024 to 2026",
@@ -309,41 +314,54 @@ export const recognition = [
   { icon: "rank", title: "All India Rank 151, PGEE", note: "IIIT Hyderabad entrance exam" },
 ];
 
-export type IndexGroup = {
-  title: string;
-  items: { icon: string; name: string; what: string; tech: string; href: string }[];
+export const areas = [
+  { id: "security", label: "Security and privacy" },
+  { id: "ml", label: "Machine learning" },
+  { id: "product", label: "Products and tools" },
+  { id: "systems", label: "Systems in C++" },
+] as const;
+
+export type IndexProject = {
+  icon: string;
+  name: string;
+  what: string;
+  tech: string;
+  areas: (typeof areas)[number]["id"][];
+  /** Missing when the code is private. */
+  code?: string;
+  demo?: string;
+  /** Section of the home page that tells the full story. */
+  more?: string;
+  status?: string;
 };
 
-/** Projects that are not featured higher up the page. Empty and template repositories are left out. */
-export const projectIndex: IndexGroup[] = [
-  {
-    title: "Machine learning",
-    items: [
-      { icon: "box", name: "3D point clouds", what: "PointNet that names 3D objects with 90.4% test accuracy, in whatever order the points arrive", tech: "PyTorch", href: repo.pointcloud },
-      { icon: "layers", name: "Multi-task U-Net", what: "Segmentation and depth from one encoder, 0.907 test mIoU", tech: "PyTorch", href: repo.unet },
-      { icon: "wind", name: "Causal policy analysis", what: "Traffic rules and air pollution in 137 cities. The validity checks failed, so the report makes no causal claim", tech: "Statsmodels", href: repo.causal },
-      { icon: "chart", name: "Demand forecasting", what: "Sales dashboard that trains a small LSTM for each product category", tech: "TensorFlow, Streamlit", href: repo.forecast },
-      { icon: "target", name: "Deceptive bowling in cricket", what: "Three model types on a rare event. The best F1 was only 0.31. Team project", tech: "Scikit-learn, Keras", href: repo.cricket },
-      { icon: "smile", name: "Tweet sentiment", what: "Classifies a tweet as happy or sad. Team project", tech: "Scikit-learn, Flask", href: repo.tweets },
-      { icon: "text", name: "Text summariser", what: "Small app around a pretrained DistilBART model", tech: "Transformers, Gradio", href: repo.summarizer },
-    ],
-  },
-  {
-    title: "Products and tools",
-    items: [
-      { icon: "film", name: "Growth Engine", what: "Ad studio for small businesses: Hinglish copy, rendered video, leads and billing", tech: "Next.js, Prisma", href: repo.growth },
-      { icon: "route", name: "NexusStitch", what: "Links cookies, devices, emails and phones into one customer timeline", tech: "FastAPI", href: repo.nexus },
-      { icon: "book", name: "Interview study pages", what: "SQL challenges, a machine learning handbook and coding patterns, free to use", tech: "HTML", href: demo.study },
-    ],
-  },
-  {
-    title: "Systems in C++",
-    items: [
-      { icon: "terminal", name: "POSIX shell", what: "Working shell with history, background jobs and process info", tech: "C++", href: repo.shell },
-      { icon: "branch", name: "Mini version control", what: "Git’s object model rebuilt: blobs, trees and commits", tech: "C++", href: repo.vcs },
-      { icon: "threads", name: "Washing machine simulation", what: "Students share a few machines and leave when they run out of patience. Threads and a hand-written semaphore", tech: "C++", href: repo.washing },
-      { icon: "reverse", name: "Large file reversal", what: "Reverses a file through a buffer with system calls, then checks the result and its permissions", tech: "C++", href: repo.reversal },
-      { icon: "scissors", name: "Seam carving", what: "Content-aware image resizing", tech: "C++, OpenCV", href: repo.seam },
-    ],
-  },
+/** Every project on the site. Empty, template and private-data repositories are left out. */
+export const projects: IndexProject[] = [
+  { icon: "lock", name: "SealedCheck", what: "Three banks check one customer together without showing each other their data", tech: "TypeScript, zero-knowledge proofs", areas: ["security"], code: repo.sealed, demo: "/sealed/", status: "New" },
+  { icon: "pulse", name: "Industrial attack detection", what: "Learning to spot attacks on a plant from its sensor readings. C‑STAR work, not scored yet", tech: "PyTorch, MLflow", areas: ["security", "ml"], more: "#ics", status: "In progress" },
+  { icon: "document", name: "Document forgery detection", what: "DocROI-Former-QDCT marks edited text pixel by pixel, 77.3 mean F1", tech: "PyTorch", areas: ["security", "ml"], code: repo.docroi },
+  { icon: "palm", name: "IndiPalm", what: "Pay with your palm: 0.05% equal error rate, with liveness checks", tech: "Python, Flask", areas: ["security", "ml"], code: repo.palm },
+  { icon: "hospital", name: "Federated hospitals", what: "Two hospitals train together without sharing patient records", tech: "PyTorch, Scikit-learn", areas: ["security", "ml"], code: repo.federated, demo: demo.federated },
+  { icon: "listen", name: "Secure telemedicine channel", what: "Encrypted and signed messages between doctor and patient. Team lab", tech: "Python, ElGamal, AES-256", areas: ["security"], code: repo.telemed },
+  { icon: "session", name: "D-DDES secure connection", what: "Multi-client server with key exchange, HMAC and session tokens. Course lab", tech: "Python, Diffie–Hellman", areas: ["security"], code: repo.ddes },
+  { icon: "vote", name: "Hash-chained voting", what: "Editing a recorded vote breaks the chain, and each voter ID votes once", tech: "Python, SHA-256", areas: ["security"], code: repo.voting },
+  { icon: "job", name: "Job Authenticity Agent", what: "Chrome extension that scores whether a job post is a scam", tech: "TypeScript, FastAPI, LLM", areas: ["security", "product"], code: repo.jobs },
+  { icon: "profile", name: "Honeypot-resistant ranking", what: "Flags impossible profiles before ranking 100,000 candidates", tech: "Python, BM25", areas: ["security", "ml"], code: repo.honeypot },
+  { icon: "search", name: "SelfIndex search engine", what: "The retrieval half of a RAG system, written from scratch. 9.47 ms P95", tech: "Python, FastAPI", areas: ["ml"], code: repo.selfindex, demo: demo.selfindex },
+  { icon: "translate", name: "English to German translator", what: "Transformer written from scratch that runs in your browser, 35.07 BLEU", tech: "PyTorch, ONNX", areas: ["ml"], code: repo.nmt, demo: demo.nmt },
+  { icon: "box", name: "3D point clouds", what: "PointNet that names 3D objects with 90.4% test accuracy, in whatever order the points arrive", tech: "PyTorch", areas: ["ml"], code: repo.pointcloud },
+  { icon: "layers", name: "Multi-task U-Net", what: "Segmentation and depth from one encoder, 0.907 test mIoU", tech: "PyTorch", areas: ["ml"], code: repo.unet },
+  { icon: "wind", name: "Causal policy analysis", what: "Traffic rules and air pollution in 137 cities. The validity checks failed, so the report makes no causal claim", tech: "Statsmodels", areas: ["ml"], code: repo.causal },
+  { icon: "chart", name: "Demand forecasting", what: "Sales dashboard that trains a small LSTM for each product category", tech: "TensorFlow, Streamlit", areas: ["ml"], code: repo.forecast },
+  { icon: "target", name: "Deceptive bowling in cricket", what: "Three model types on a rare event. The best F1 was only 0.31. Team project", tech: "Scikit-learn, Keras", areas: ["ml"], code: repo.cricket },
+  { icon: "smile", name: "Tweet sentiment", what: "Classifies a tweet as happy or sad. Team project", tech: "Scikit-learn, Flask", areas: ["ml"], code: repo.tweets },
+  { icon: "text", name: "Text summariser", what: "Small app around a pretrained DistilBART model", tech: "Transformers, Gradio", areas: ["ml"], code: repo.summarizer },
+  { icon: "film", name: "Growth Engine", what: "Ad studio for small businesses: Hinglish copy, rendered video, leads and billing", tech: "Next.js, Prisma", areas: ["product"], code: repo.growth },
+  { icon: "route", name: "NexusStitch", what: "Links cookies, devices, emails and phones into one customer timeline", tech: "FastAPI", areas: ["product"], code: repo.nexus },
+  { icon: "book", name: "Interview study pages", what: "SQL challenges, a machine learning handbook and coding patterns, free to use", tech: "HTML", areas: ["product"], code: repo.study, demo: demo.study },
+  { icon: "terminal", name: "POSIX shell", what: "Working shell with history, background jobs and process info", tech: "C++", areas: ["systems"], code: repo.shell },
+  { icon: "branch", name: "Mini version control", what: "Git’s object model rebuilt: blobs, trees and commits", tech: "C++", areas: ["systems"], code: repo.vcs },
+  { icon: "threads", name: "Washing machine simulation", what: "Students share a few machines and leave when they run out of patience. Threads and a hand-written semaphore", tech: "C++", areas: ["systems"], code: repo.washing },
+  { icon: "reverse", name: "Large file reversal", what: "Reverses a file through a buffer with system calls, then checks the result and its permissions", tech: "C++", areas: ["systems"], code: repo.reversal },
+  { icon: "scissors", name: "Seam carving", what: "Content-aware image resizing", tech: "C++, OpenCV", areas: ["systems"], code: repo.seam },
 ];
