@@ -1,17 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  BrainCircuit,
-  FileText,
-  Hand,
-  Landmark,
-  Mail,
-  Orbit,
-  Play,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, BrainCircuit, FileText, Flag, GraduationCap, Landmark, Mail, Play, ShieldCheck, Wrench } from "lucide-react";
 import { AmlGraph } from "@/components/aml-graph";
 import { BenchmarkChart, CausalMask, LatencyBars, ShiftChart } from "@/components/charts";
 import { CopyEmail } from "@/components/copy-email";
@@ -19,21 +8,12 @@ import { DocLab } from "@/components/doc-lab";
 import { GithubIcon, LineIcon, LinkedinIcon } from "@/components/icons";
 import { Nav } from "@/components/nav";
 import { PalmCheck } from "@/components/palm-check";
-import { ProjectList } from "@/components/project-list";
-import { Rosette } from "@/components/rosette";
+import { ProjectCells } from "@/components/project-cells";
 import { SensorWatch } from "@/components/sensor-watch";
 import { SkillSphere } from "@/components/skill-sphere";
 import { SplitDeposits } from "@/components/split-deposits";
-import {
-  demo,
-  docroiPaper,
-  path,
-  projects,
-  recognition,
-  repo,
-  site,
-  threats,
-} from "@/content/site";
+import { SpotTheFake } from "@/components/spot-the-fake";
+import { demo, docroiPaper, path, projects, recognition, repo, site, type Group } from "@/content/site";
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -58,13 +38,19 @@ const personSchema = {
   ],
 };
 
-const securityCount = projects.filter((p) => p.areas.includes("security")).length;
+const facts = [
+  { icon: Landmark, label: "Now", what: "Research Consultant, AI/ML", where: "NPCI, since July 2026" },
+  { icon: ShieldCheck, label: "Before", what: "Cybersecurity Researcher", where: "C-STAR lab, IIIT Hyderabad" },
+  { icon: GraduationCap, label: "Degree", what: "M.Tech, CS and Information Security", where: "IIIT Hyderabad, 2026" },
+  { icon: Flag, label: "Recognition", what: "Finalist, Cyber Arena CTF", where: "Teaching assistant in security and ML" },
+];
 
-const jumps = [
-  { href: "#npci", icon: Landmark, label: "NPCI research", note: "Money-laundering graphs and forged documents" },
-  { href: "#ml", icon: BrainCircuit, label: "Machine learning", note: "Forged documents, search, translation, hospitals" },
-  { href: "#security", icon: ShieldCheck, label: "Security", note: `${securityCount} projects, from private bank checks to attack detection` },
-  { href: "#skills", icon: Orbit, label: "Skills in 360°", note: "Turn the sphere, see the proof" },
+const count = (group: Group) => projects.filter((p) => p.group === group).length;
+
+const groups = [
+  { href: "#security", icon: ShieldCheck, n: count("security"), label: "Security", note: "Private bank checks, palm payments, attack detection, encrypted messaging" },
+  { href: "#ml", icon: BrainCircuit, n: count("ml"), label: "Machine learning", note: "Document forgery, search, translation, hospitals that learn together" },
+  { href: "#tools", icon: Wrench, n: count("tools"), label: "Tools and systems", note: "An ad studio, customer timelines, a shell and version control in C++" },
 ];
 
 const microprint = "SHIVENDRA PRATAP SINGH · AI FOR FRAUD, DOCUMENTS AND SECURITY · HYDERABAD · ".repeat(14);
@@ -88,15 +74,25 @@ function DemoLink({ href, note }: { href: string; note?: string }) {
   );
 }
 
-function Project({ title, children, links, visual }: { title: string; children: ReactNode; links: ReactNode; visual: ReactNode }) {
+/** The number a project is judged by, said before anything else about it. */
+function Result({ value, children }: { value: string; children: ReactNode }) {
   return (
-    <article className="project">
-      <div className="project-copy">
+    <p className="result">
+      <b>{value}</b>
+      <span>{children}</span>
+    </p>
+  );
+}
+
+function Card({ id, title, visual, links, children }: { id?: string; title: string; visual: ReactNode; links?: ReactNode; children: ReactNode }) {
+  return (
+    <article className="card" id={id}>
+      <div className="card-visual">{visual}</div>
+      <div className="card-copy">
         <h3>{title}</h3>
         {children}
-        <div className="links">{links}</div>
+        {links && <div className="links">{links}</div>}
       </div>
-      {visual}
     </article>
   );
 }
@@ -108,43 +104,46 @@ export default function Home() {
       <Nav />
       <main id="main">
         <section className="hero" id="top">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <h1>I build AI that catches fraud.</h1>
-              <p className="lead">
-                I’m Shivendra Pratap Singh, a research consultant at NPCI. I work on graph machine learning for anti-money
-                laundering and on spotting forged merchant documents. M.Tech in Computer Science and Information Security,
-                IIIT Hyderabad.
-              </p>
-              <div className="links">
-                <a className="btn btn-solid" href="#projects">
-                  See all {projects.length} projects
-                  <ArrowDown size={16} />
-                </a>
-                <Link className="btn" href="/resume/">
-                  <FileText size={16} />
-                  Résumé
-                </Link>
-                <a className="btn" href={site.github}>
-                  <GithubIcon width={16} height={16} />
-                  GitHub
-                </a>
-              </div>
-            </div>
-            <Rosette />
-          </div>
-          <nav className="wrap jumps" aria-label="Jump to">
-            {jumps.map(({ href, icon: Icon, label, note }) => (
-              <a key={href} href={href}>
-                <span className="line-icon" aria-hidden>
-                  <Icon size={24} strokeWidth={1.5} />
-                </span>
-                <b>{label}</b>
-                <span>{note}</span>
+          <div className="hero-copy">
+            <h1>I build AI that catches fraud.</h1>
+            <p className="lead">
+              I’m <b>Shivendra Pratap Singh</b>, a research consultant at NPCI, the organisation that runs UPI. I look for
+              laundered money in payment networks and for forged business documents.
+            </p>
+            <div className="links">
+              <a className="btn btn-solid" href="#projects">
+                See all {projects.length} projects
+                <ArrowDown size={16} />
               </a>
-            ))}
-          </nav>
+              <Link className="btn" href="/resume/">
+                <FileText size={16} />
+                Résumé
+              </Link>
+              <a className="btn btn-icon" href={site.github} aria-label="GitHub">
+                <GithubIcon width={18} height={18} />
+              </a>
+              <a className="btn btn-icon" href={site.linkedin} aria-label="LinkedIn">
+                <LinkedinIcon width={18} height={18} />
+              </a>
+            </div>
+          </div>
+          <SpotTheFake />
         </section>
+
+        <dl className="wrap facts-row">
+          {facts.map(({ icon: Icon, label, what, where }) => (
+            <div key={label}>
+              <dt>
+                <Icon size={20} strokeWidth={1.6} aria-hidden />
+                {label}
+              </dt>
+              <dd>
+                <b>{what}</b>
+                {where}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         <p className="microprint" aria-hidden>{microprint}</p>
 
@@ -152,19 +151,15 @@ export default function Home() {
           <div className="wrap">
             <div className="section-head">
               <h2>Fraud research at NPCI</h2>
-              <p>
-                The National Payments Corporation of India runs the country’s retail payment systems, including UPI. I joined
-                in July 2026 as a research consultant in AI/ML, graph ML and privacy-preserving AI. My research follows two
-                questions.
-              </p>
+              <p>NPCI runs India’s retail payment systems, including UPI. My research there follows two questions.</p>
             </div>
 
             <article className="case">
               <div className="case-head">
                 <h3>Where is the money really going?</h3>
                 <p>
-                  I research graph machine learning for anti-money laundering: how accounts and transactions relate, which risk
-                  signals the graph carries, how to spot anomalies, and how to keep the analytics scalable.
+                  One transfer can look normal while the network around it does not. I research graph machine learning for
+                  anti-money laundering: risk signals, anomalies, and analytics that scale.
                 </p>
               </div>
               <AmlGraph />
@@ -174,9 +169,8 @@ export default function Home() {
               <div className="case-head">
                 <h3>Is this document genuine?</h3>
                 <p>
-                  I contribute to the Governed Merchant Onboarding Document Verification and Forensics Framework, an
-                  interoperable, privacy-preserving AI framework. It detects forgery, tampering and inconsistencies across KYC
-                  and KYB documents, in four stages.
+                  I contribute to the Governed Merchant Onboarding Document Verification and Forensics Framework. It checks KYC
+                  and KYB documents for forgery, tampering and inconsistencies, in four stages.
                 </p>
               </div>
               <DocLab />
@@ -184,110 +178,30 @@ export default function Home() {
 
             <div className="case-note">
               <p>
-                <b>Underneath both:</b> I study scalable AI/ML architecture for large financial systems, covering distributed
-                processing, model inference, feature pipelines and production-oriented design.
+                <b>Underneath both:</b> I study AI architecture for large financial systems, covering distributed processing,
+                model inference and feature pipelines.
               </p>
-              <p>Both demos are illustrations made for this page with invented data. Nothing here comes from NPCI systems.</p>
+              <p>Both demos are illustrations with invented data. Nothing here comes from NPCI systems.</p>
             </div>
           </div>
         </section>
 
-        <section className="band band-tint" id="projects">
+        <section className="band band-tint band-index" id="projects">
           <div className="wrap">
-            <div className="section-head">
-              <h2>All {projects.length} projects</h2>
-              <p>{securityCount} are about security and privacy. Five have a live demo you can try now.</p>
-            </div>
-            <ProjectList />
-          </div>
-        </section>
-
-        <section className="band" id="ml">
-          <div className="wrap">
-            <div className="section-head">
-              <h2>Machine learning, measured honestly</h2>
-              <p>Four of these projects in depth. Three have a live demo you can try now.</p>
-            </div>
-
-            <article className="project project-lead">
-              <div className="project-copy">
-                <h3>Finding the edited pixels in a document</h3>
-                <p>
-                  DocROI-Former-QDCT marks tampered text pixel by pixel. It reads the image together with its JPEG compression
-                  traces, which shift when someone edits the text.
-                </p>
-                <p>
-                  It reaches 77.3 mean F1 with 43.9M parameters, close to DTD (CVPR ’23) at two-thirds of the size. It is not
-                  state of the art: FFDN leads with a model three times larger. I evaluated the final checkpoint once, on all
-                  50,000 test images, and the repository documents its limits.
-                </p>
-                <div className="links">
-                  <a className="btn btn-small btn-solid" href={docroiPaper}>
-                    <FileText size={14} />
-                    Paper
+            <h2>{projects.length} projects</h2>
+            <ul className="groups">
+              {groups.map(({ href, icon: Icon, n, label, note }) => (
+                <li key={href}>
+                  <a href={href}>
+                    <Icon size={28} strokeWidth={1.5} aria-hidden />
+                    <b>{n}</b>
+                    <span>{label}</span>
+                    <p>{note}</p>
+                    <ArrowRight size={20} aria-hidden />
                   </a>
-                  <CodeLink href={repo.docroi} />
-                </div>
-              </div>
-              <BenchmarkChart />
-            </article>
-
-            <Project
-              title="A search engine built from scratch"
-              visual={<LatencyBars />}
-              links={
-                <>
-                  <DemoLink href={demo.selfindex} note="first load can take a minute" />
-                  <CodeLink href={repo.selfindex} />
-                </>
-              }
-            >
-              <p>
-                SelfIndex is the retrieval half of a RAG system, written without a search library: positional inverted index,
-                Boolean parser, TF-IDF ranking, and compression that can shrink the index by 74.8%.
-              </p>
-              <p>
-                With a warm cache its fastest setup edges out Elasticsearch on the same documents. The demo sleeps on a free
-                host, so the first load can take a minute.
-              </p>
-            </Project>
-
-            <Project
-              title="An English to German translator"
-              visual={<CausalMask />}
-              links={
-                <>
-                  <DemoLink href={demo.nmt} />
-                  <CodeLink href={repo.nmt} />
-                </>
-              }
-            >
-              <p>
-                A Transformer written from scratch in PyTorch, then exported to ONNX so it translates inside your browser. With
-                only 1.8M parameters it scores 35.07 BLEU on the 1,000 captions of the Multi30k 2016 test set.
-              </p>
-              <p>On four CPU threads, 95% of sentences finish within 32.3 ms.</p>
-            </Project>
-
-            <Project
-              title="Hospitals that learn together without sharing patients"
-              visual={<ShiftChart />}
-              links={
-                <>
-                  <DemoLink href={demo.federated} />
-                  <CodeLink href={repo.federated} />
-                </>
-              }
-            >
-              <p>
-                Two hospitals train different models on their own records and exchange only predicted probabilities. The data
-                is 66,180 synthetic patients.
-              </p>
-              <p>
-                The first version scored 79.6% accuracy while missing most patients in the two smaller classes. I rebuilt it
-                and judged it on balance instead.
-              </p>
-            </Project>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -296,8 +210,8 @@ export default function Home() {
             <div className="section-head">
               <h2>Security, from the attacker’s side</h2>
               <p>
-                I studied information security at IIIT Hyderabad, was a teaching assistant for System and Network Security, and
-                reached the final of the Cyber Arena CTF sponsored by Zscaler. I start by asking how a system gets broken.
+                I trained in information security, taught System and Network Security as a teaching assistant, and start every
+                project by asking how it gets broken.
               </p>
             </div>
 
@@ -306,13 +220,12 @@ export default function Home() {
                 <p className="new-tag">New, December 2026</p>
                 <h3>Three banks check one customer without sharing data</h3>
                 <p>
-                  Someone can deposit just under the limit at three banks, and no single bank sees a problem. SealedCheck lets
-                  the banks find out whether the total reaches the limit. They learn that one answer, not the total and not
-                  each other’s amounts.
+                  Deposit just under the limit at three banks, and no single bank sees a problem. SealedCheck tells the banks
+                  whether the total reaches the limit, and nothing else.
                 </p>
                 <p>
-                  It runs real cryptography in your browser: multiparty computation, zero-knowledge proofs and the post-quantum
-                  standards ML-KEM and ML-DSA. You can try to cheat it, too.
+                  It runs real cryptography in your browser: multiparty computation, zero-knowledge proofs and post-quantum
+                  encryption. You can try to cheat it.
                 </p>
                 <div className="links">
                   <Link className="btn btn-small btn-solid" href="/sealed/">
@@ -325,88 +238,107 @@ export default function Home() {
               <SplitDeposits />
             </article>
 
-            <article className="project project-lead" id="ics">
-              <div className="project-copy">
-                <p className="new-tag">In progress since December 2026</p>
-                <h3>Spotting attacks on industrial sensors</h3>
+            <div className="cards cards-two">
+              <Card title="Paying with your palm" visual={<PalmCheck />} links={<CodeLink href={repo.palm} />}>
+                <Result value="0.05%">equal error rate on 600 palms, photographed about two months apart</Result>
                 <p>
-                  An attacker inside a plant can keep every reading in its normal range and still break how the readings fit
-                  together. Can a detector that checks each sensor separately catch that?
+                  IndiPalm verifies a person from an ordinary phone or webcam photo. Random finger prompts stop a printed photo,
+                  and leaked search vectors can be reissued.
                 </p>
+                <p className="caveat">Payments are simulated. Tests against real spoofing attempts are next.</p>
+              </Card>
+              <Card id="ics" title="Spotting attacks on industrial sensors" visual={<SensorWatch />}>
+                <Result value="68 sensors">and one question: does checking each one separately miss a careful attacker?</Result>
                 <p>
-                  I am testing it on the public HAI data, recorded on an industrial control testbed. Two kinds of GRU
-                  autoencoder learn normal operation from 68 sensors: one sees each sensor alone, the other sees them all
-                  together.
+                  I train two kinds of GRU autoencoder on the public HAI testbed data. One sees each sensor alone, the other sees
+                  them all together.
                 </p>
-                <dl className="facts">
-                  <div>
-                    <dt>Done so far</dt>
-                    <dd>Data study, leak-free splits and training on about 900,000 seconds without attacks.</dd>
-                  </div>
-                  <div>
-                    <dt>Still open</dt>
-                    <dd>No detection score yet. I fixed the rules before the first run, and only the final models get scored on the attacks.</dd>
-                  </div>
-                </dl>
-                <p>This is C-STAR work that I am redoing with a new pipeline. The code is private for now.</p>
-              </div>
-              <SensorWatch />
-            </article>
+                <p className="caveat">C-STAR work in progress since December 2026. No detection score yet, and the code is private for now.</p>
+              </Card>
+            </div>
+
+            <ProjectCells group="security" title="More security projects" />
+          </div>
+        </section>
+
+        <section className="band" id="ml">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Machine learning, measured honestly</h2>
+              <p>Each number comes from the project’s own test report, including the weak ones.</p>
+            </div>
 
             <article className="project project-lead">
               <div className="project-copy">
-                <h3>Paying with your palm</h3>
+                <h3>Finding the edited pixels in a document</h3>
+                <Result value="77.3">mean F1 on 50,000 test images, close to DTD (CVPR ’23) at two-thirds of its size</Result>
                 <p>
-                  IndiPalm verifies a person from an ordinary phone or webcam photo of their hand, built towards UPI-style
-                  payments. It uses pretrained vision models, so it needs no palm training data.
+                  DocROI-Former-QDCT marks tampered text pixel by pixel. It reads the image together with its JPEG compression
+                  traces, which shift when someone edits the text.
                 </p>
-                <dl className="facts">
-                  <div>
-                    <dt>Accuracy</dt>
-                    <dd>0.05% equal error rate on 600 palms photographed about two months apart, from one enrolled photo.</dd>
-                  </div>
-                  <div>
-                    <dt>If someone holds up a photo</dt>
-                    <dd>Random finger-count prompts, checked on the server. A printed photo failed every simulated attempt.</dd>
-                  </div>
-                  <div>
-                    <dt>If the database leaks</dt>
-                    <dd>Search vectors can be reissued under a new key. Old and new match no better than chance.</dd>
-                  </div>
-                  <div>
-                    <dt>Still open</dt>
-                    <dd>Payments are simulated, and tests against real spoofing attempts are next.</dd>
-                  </div>
-                </dl>
+                <p className="caveat">Not state of the art: FFDN leads with a model three times larger.</p>
                 <div className="links">
-                  <a className="btn btn-small btn-solid" href={repo.palm}>
-                    <Hand size={15} />
-                    Results and code
+                  <a className="btn btn-small btn-solid" href={docroiPaper}>
+                    <FileText size={14} />
+                    Paper
                   </a>
+                  <CodeLink href={repo.docroi} />
                 </div>
               </div>
-              <PalmCheck />
+              <BenchmarkChart />
             </article>
 
-            <h3 className="threat-title">More security projects</h3>
-            <ul className="threats">
-              {threats.map((t) => (
-                <li key={t.project}>
-                  <a href={t.href}>
-                    <LineIcon name={t.icon} size={26} />
-                    <div>
-                      <b>{t.project}</b>
-                      <span>{t.threat}</span>
-                    </div>
-                    <p>{t.answer}</p>
-                    <em>
-                      Code
-                      <ArrowUpRight size={15} aria-hidden />
-                    </em>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="cards">
+              <Card
+                title="A search engine built from scratch"
+                visual={<LatencyBars />}
+                links={
+                  <>
+                    <DemoLink href={demo.selfindex} note="first load can take a minute" />
+                    <CodeLink href={repo.selfindex} />
+                  </>
+                }
+              >
+                <Result value="9.47 ms">for 95% of queries on 100,000 documents</Result>
+                <p>SelfIndex is the retrieval half of a RAG system, written without a search library.</p>
+                <p className="caveat">The demo sleeps on a free host. Its first load can take a minute.</p>
+              </Card>
+              <Card
+                title="A translator in your browser"
+                visual={<CausalMask />}
+                links={
+                  <>
+                    <DemoLink href={demo.nmt} />
+                    <CodeLink href={repo.nmt} />
+                  </>
+                }
+              >
+                <Result value="35.07 BLEU">on 1,000 Multi30k captions, with only 1.8M parameters</Result>
+                <p>English to German, with a Transformer written from scratch in PyTorch and exported to ONNX.</p>
+              </Card>
+              <Card
+                title="Hospitals that learn together"
+                visual={<ShiftChart />}
+                links={
+                  <>
+                    <DemoLink href={demo.federated} />
+                    <CodeLink href={repo.federated} />
+                  </>
+                }
+              >
+                <Result value="0.37 to 0.61">macro-F1, after I rebuilt a model that looked 79.6% accurate but missed most rarer cases</Result>
+                <p>Two hospitals share only predicted probabilities, never records. The 66,180 patients are synthetic.</p>
+              </Card>
+            </div>
+
+            <ProjectCells group="ml" title="More machine learning projects" />
+          </div>
+        </section>
+
+        <section className="band band-tint" id="tools">
+          <div className="wrap">
+            <h2>Tools and systems</h2>
+            <ProjectCells group="tools" />
           </div>
         </section>
 
@@ -414,15 +346,16 @@ export default function Home() {
           <div className="wrap">
             <div className="section-head">
               <h2>Skills, all the way round</h2>
+              <p>Pick a skill to see the project that proves it.</p>
             </div>
             <SkillSphere />
           </div>
         </section>
 
-        <section className="band band-tint" id="path">
+        <section className="band band-tint" id="experience">
           <div className="wrap path-grid">
             <div>
-              <h2>Path</h2>
+              <h2>Experience</h2>
               <ol className="path">
                 {path.map((p) => (
                   <li key={p.what}>
@@ -456,7 +389,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="contact" id="contact">
+        <section className="contact band-ink" id="contact">
           <div className="wrap">
             <h2>Hiring for fraud, document AI or ML security?</h2>
             <p>I’m based in Hyderabad and open to remote and hybrid roles. Email is the fastest way to reach me.</p>
@@ -472,6 +405,10 @@ export default function Home() {
               <a className="btn" href={site.linkedin}>
                 <LinkedinIcon width={16} height={16} />
                 LinkedIn
+              </a>
+              <a className="btn" href={site.github}>
+                <GithubIcon width={16} height={16} />
+                GitHub
               </a>
               <Link className="btn" href="/resume/">
                 <FileText size={16} />

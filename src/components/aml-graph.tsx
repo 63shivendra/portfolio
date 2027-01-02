@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView } from "./use-in-view";
+import { prefersReduced, useInView } from "./use-in-view";
 
 type Point = [number, number];
 
@@ -85,7 +85,8 @@ function edgePath({ from, to }: Edge) {
 const paths = edges.map(edgePath);
 
 export function AmlGraph() {
-  const [active, setActive] = useState<PatternId | "all">("all");
+  const [active, setActive] = useState<PatternId | "all">("cycle");
+  const [picked, setPicked] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
   const inView = useInView(svg);
   const current = patterns.find((p) => p.id === active)!;
@@ -94,6 +95,13 @@ export function AmlGraph() {
     if (inView) svg.current?.unpauseAnimations();
     else svg.current?.pauseAnimations();
   }, [inView]);
+
+  useEffect(() => {
+    if (!inView || picked || prefersReduced()) return;
+    const tour: PatternId[] = ["cycle", "fan", "scatter"];
+    const timer = setInterval(() => setActive((a) => tour[(tour.indexOf(a as PatternId) + 1) % tour.length]), 4200);
+    return () => clearInterval(timer);
+  }, [inView, picked]);
 
   const hot = new Set(
     edges.filter((e) => e.pattern === active).flatMap((e) => [e.from, e.to]),
@@ -142,12 +150,15 @@ export function AmlGraph() {
       <div className="aml-side">
         <div className="chips" role="group" aria-label="Laundering pattern">
           {patterns.map((p) => (
-            <button key={p.id} type="button" aria-pressed={active === p.id} onClick={() => setActive(p.id)}>
+            <button key={p.id} type="button" aria-pressed={active === p.id} onClick={() => {
+                setPicked(true);
+                setActive(p.id);
+              }}>
               {p.label}
             </button>
           ))}
         </div>
-        <div aria-live="polite" className="aml-copy">
+        <div aria-live={picked ? "polite" : "off"} className="aml-copy">
           <h4>{current.title}</h4>
           <p>{current.body}</p>
         </div>

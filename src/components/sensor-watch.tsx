@@ -5,7 +5,7 @@ import { useState } from "react";
 const N = 72;
 const START = 40;
 const W = 480;
-const H = 96;
+const H = 72;
 
 /** Valve and flow follow each other until the attack starts. All values are invented. */
 const valve = (t: number) => 0.5 + 0.25 * Math.sin(t * 0.3) + 0.04 * Math.sin(t * 1.3);
@@ -51,7 +51,7 @@ function Trace({ name, f, attacked }: { name: string; f: (t: number) => number; 
   return (
     <div className="trace">
       <span>{name}</span>
-      <svg viewBox={`0 -14 ${W} ${H + 18}`} aria-hidden>
+      <svg viewBox={`0 -9 ${W} ${H + 9}`} aria-hidden>
         <rect x="0" y={H * 0.14} width={W} height={H * 0.72} />
         <path d={line(f, 0, attacked ? START : N - 1)} pathLength={1} />
         {attacked && <path data-attack d={line(f, START, N - 1)} pathLength={1} />}
@@ -91,8 +91,7 @@ export function SensorWatch() {
         </dl>
       </div>
       <figcaption>
-        Shaded: normal range. This is the idea, drawn with invented data. Whether the trained models manage it is what the
-        project will test.
+        The idea, drawn with invented data. The shaded band is the normal range.
       </figcaption>
     </figure>
   );

@@ -1,14 +1,10 @@
 import {
   BufferAttribute,
   BufferGeometry,
-  CanvasTexture,
   Color,
   Group,
   LineSegments,
-  Mesh,
-  MeshBasicMaterial,
   PerspectiveCamera,
-  PlaneGeometry,
   Scene,
   ShaderMaterial,
   WebGLRenderer,
@@ -76,28 +72,9 @@ function shellGeometry(curves: number, steps: number) {
   return geometry;
 }
 
-/** "63", filled with fine horizontal engraving lines. */
-function paintNumeral(canvas: HTMLCanvasElement, ink: string) {
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const { width: w, height: h } = canvas;
-  ctx.clearRect(0, 0, w, h);
-  ctx.globalCompositeOperation = "source-over";
-  ctx.font = `800 ${h * 0.62}px ${getComputedStyle(document.body).fontFamily}`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillStyle = ink;
-  ctx.fillText("63", w / 2, h * 0.54);
-  ctx.globalCompositeOperation = "destination-out";
-  const pitch = h / 64;
-  for (let y = 0; y < h; y += pitch) {
-    ctx.fillRect(0, y, w, pitch * (0.12 + 0.5 * (y / h)));
-  }
-}
-
 export function mountRosette(canvas: HTMLCanvasElement, reduced: boolean) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   const scene = new Scene();
   const camera = new PerspectiveCamera(39, 1, 0.1, 40);
   camera.position.z = CAMERA_Z;
@@ -136,33 +113,16 @@ export function mountRosette(canvas: HTMLCanvasElement, reduced: boolean) {
     return material;
   });
 
-  const numeral = document.createElement("canvas");
-  numeral.width = numeral.height = 768;
-  const texture = new CanvasTexture(numeral);
-  texture.anisotropy = 4;
-  const plane = new PlaneGeometry(1.6, 1.6);
-  const face = new MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false });
-  const front = new Mesh(plane, face);
-  const back = new Mesh(plane, face);
-  back.rotation.y = Math.PI;
-  group.add(front, back);
-
   const applyTheme = () => {
-    const css = getComputedStyle(document.documentElement);
+    const css = getComputedStyle(canvas);
     const read = (name: string) => css.getPropertyValue(name).trim();
     materials.forEach((m) => {
       m.uniforms.uC1.value.setStyle(read("--ros-1"), "");
       m.uniforms.uC2.value.setStyle(read("--ros-2"), "");
       m.uniforms.uAlpha.value = Number(read("--ros-alpha")) || 0.5;
     });
-    paintNumeral(numeral, read("--ink"));
-    texture.needsUpdate = true;
   };
   applyTheme();
-  document.fonts?.ready.then(() => {
-    applyTheme();
-    render();
-  });
   const themeWatch = new MutationObserver(() => {
     applyTheme();
     render();
@@ -275,11 +235,9 @@ export function mountRosette(canvas: HTMLCanvasElement, reduced: boolean) {
     canvas.removeEventListener("pointerup", up);
     canvas.removeEventListener("pointercancel", up);
     group.traverse((o) => {
-      if (o instanceof LineSegments || o instanceof Mesh) o.geometry.dispose();
+      if (o instanceof LineSegments) o.geometry.dispose();
     });
     materials.forEach((m) => m.dispose());
-    face.dispose();
-    texture.dispose();
     renderer.dispose();
   };
 }

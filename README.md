@@ -4,6 +4,8 @@ Live at **https://63shivendra.github.io/portfolio/**
 
 A static site about AI for fraud, documents and security. The look comes from security printing: a guilloché rosette in 3D, microprint rules, and a UV lamp in place of a dark mode.
 
+The first screen is a small test: one of two cheques was altered, and the lamp finds it if you don't. Every project appears once, in one of three groups.
+
 Built with Next.js 16 (static export), React 19, Three.js, the noble cryptography libraries and plain CSS. No server, no tracking, no API calls.
 
 ## Run it
@@ -21,7 +23,7 @@ npm run preview   # serves out/ at http://localhost:3008
 
 | To change | Edit |
 | --- | --- |
-| Projects, skills, threats, timeline, links, chart data | `src/content/site.ts` |
+| Projects, skills, timeline, links, chart data | `src/content/site.ts` |
 | Page copy and order | `src/app/page.tsx` |
 | Printable résumé | `src/app/resume/page.tsx` |
 | Colours (day and UV) and layout | `src/app/globals.css` |
